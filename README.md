@@ -64,8 +64,8 @@ SmartCityTransportOptimizer/
 ├── docs/
 │   ├── algorithm_analysis.md       # O / Theta / Omega complexity derivations
 │   ├── correctness_proofs.md       # Loop invariants, induction, & lower-bound proofs
-│   ├── project_report.md           # Complete 10–15 page academic report
-│   └── viva_guide.md               # Viva Q&A preparation guide
+│   ├── project_report.pdf           # Complete academic report
+│ 
 ├── tests/
 │   └── test_all.cpp                # Unit & edge-case test suite
 ├── requirements.txt
@@ -108,15 +108,6 @@ g++ -std=c++17 -O2 -Wall -Wextra -Icpp/include cpp/src/tsp.cpp -o cpp/build/tsp.
 .\cpp\build\benchmark.exe
 ```
 
-### Linux / macOS (CMake or `g++`)
-
-```bash
-cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
-cmake --build cpp/build
-ctest --test-dir cpp/build --output-on-failure
-./cpp/build/optimizer
-./cpp/build/benchmark
-```
 
 ### Visualization (Windows & Linux)
 
