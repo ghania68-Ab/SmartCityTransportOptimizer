@@ -70,8 +70,8 @@ Time vs Space trade-offs and correctness proofs are discussed in the report.
 
 ---
 
-## 👨‍💻 Contributors
-**Ghania Jawed (62745), Samia Shahzad (64248), Aysha Khan**
+## 👨‍💻 Author
+**Ghania Jawed (62745)**
 
 ---
 
