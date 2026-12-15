@@ -138,7 +138,7 @@ void testVehicleSchedulingGreedyVsDP() {
     assert(dpRes.vehicleForRoute == std::vector<int>({1, 0}));
 
     // Capacity constraint test: V0 cannot serve Route 0 if capacity < demand
-    vehicles[0].capacity = 10;
+    vehicles[0].capacity = 25;
     auto instCap = SchedulingInstance::fromVehiclesAndRoutes(vehicles, routes, dispatch);
     auto dpCap = dpSchedule(instCap);
     assert(dpCap.feasible && dpCap.vehicleForRoute[0] == 1 && dpCap.vehicleForRoute[1] == 0);

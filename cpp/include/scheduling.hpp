@@ -61,8 +61,8 @@ struct SchedulingInstance {
             throw std::invalid_argument("Vehicle and route counts cannot be negative.");
         }
         std::mt19937 rng(seed);
-        std::uniform_int_distribution<int> capDist(20, 60);
-        std::uniform_int_distribution<int> demDist(10, 45);
+        std::uniform_int_distribution<int> capDist(35, 65);
+        std::uniform_int_distribution<int> demDist(10, 35);
         std::uniform_real_distribution<double> costDist(10.0, 100.0);
 
         std::vector<Vehicle> vehicles(numVehicles);

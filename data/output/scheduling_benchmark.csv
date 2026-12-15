@@ -1,0 +1,13 @@
+Size,Algorithm,Avg_Time_ms,Total_Cost,Avg_Utilization_Percent,Feasible,States_Explored
+4,Greedy,0.0003377,320.906,60.3791,1,16
+4,DynamicProgramming,0.0015981,320.906,60.3791,1,64
+6,Greedy,0.0003627,576.298,61.6571,1,36
+6,DynamicProgramming,0.0071523,568.694,61.9004,1,384
+8,Greedy,0.0004428,571.871,45.5334,1,64
+8,DynamicProgramming,0.0469958,514.174,44.7179,1,2048
+10,Greedy,0.0005952,749.77,45.6838,1,100
+10,DynamicProgramming,0.355947,654.807,45.3843,1,10240
+12,Greedy,0.00122233,892.767,52.2424,1,144
+12,DynamicProgramming,2.87455,748.682,50.4658,1,49152
+14,Greedy,0.001506,1075.3,52.0407,1,196
+14,DynamicProgramming,15.2667,990.725,52.2289,1,229376

@@ -1,0 +1,5 @@
+Round,Scenario,Prev_Cost,Updated_Cost,Cost_Delta,Route_Changed,Recalc_Time_ms
+1,Baseline_FreeFlow,12,12,0,0,0.00034064
+2,Morning_Rush_Hour,12,15,3,1,0.00032582
+3,Accident_Closure,15,15,0,0,0.00034124
+4,Traffic_Recovery,15,14,-1,1,0.00034164
