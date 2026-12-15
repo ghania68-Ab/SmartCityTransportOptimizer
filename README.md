@@ -3,7 +3,7 @@
 **A Multi-Algorithm Approach to Traffic Routing and Resource Allocation**  
 *Design and Analysis of Algorithms (DAA) — Complex Engineering Problem (CEP)*
 
-**Authors:** Ghania Jawed (62745), Samia Shahzad (64248), Aysha Khan
+**Author:** Ghania Jawed
 
 ---
 
