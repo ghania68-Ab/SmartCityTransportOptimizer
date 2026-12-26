@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Transport Optimizer — Algorithm Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Algorithm Selection">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M10 35V17.5C10 14.5 12.5 12 15.5 12h17C35.5 12 38 14.5 38 17.5V35" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M10 27h28M16 35h1M31 35h1" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="16.5" cy="20" r="2.5" fill="currentColor"/><circle cx="31.5" cy="20" r="2.5" fill="currentColor"/>
+            <path d="M24 5v5M21.5 7.5h5" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SmartCity Optimizer</h1>
+          <p>Transport decision workspace</p>
+        </div>
+      </div>
+
+      <div class="sidebar-status">
+        <span class="status-orb"></span>
+        <span>Demo system ready</span>
+      </div>
+
+      <nav class="algo-nav" id="algo-nav">
+        <div class="nav-group">
+          <div class="nav-group-title">Pathfinding</div>
+          <button class="nav-btn active" data-algo="dijkstra">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Dijkstra's Algorithm</span>
+            <span class="nav-tag">Greedy</span>
+          </button>
+          <button class="nav-btn" data-algo="astar">
+            <span class="nav-dot"></span>
+            <span class="nav-label">A* Search</span>
+            <span class="nav-tag">Heuristic</span>
+          </button>
+          <button class="nav-btn" data-algo="bfs">
+            <span class="nav-dot"></span>
+            <span class="nav-label">BFS</span>
+            <span class="nav-tag">Unweighted</span>
+          </button>
+          <button class="nav-btn" data-algo="dfs">
+            <span class="nav-dot"></span>
+            <span class="nav-label">DFS (Iterative)</span>
+            <span class="nav-tag">Traversal</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Dynamic Routing</div>
+          <button class="nav-btn" data-algo="bellman_ford">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Bellman-Ford DP</span>
+            <span class="nav-tag">DP</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Vehicle Scheduling</div>
+          <button class="nav-btn" data-algo="greedy_schedule">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Greedy Scheduling</span>
+            <span class="nav-tag">Greedy</span>
+          </button>
+          <button class="nav-btn" data-algo="dp_schedule">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Bitmask DP Scheduling</span>
+            <span class="nav-tag">Exact DP</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Traveling Salesman (TSP)</div>
+          <button class="nav-btn" data-algo="tsp_bnb">
+            <span class="nav-dot"></span>
+            <span class="nav-label">TSP Branch &amp; Bound</span>
+            <span class="nav-tag">Exact</span>
+          </button>
+          <button class="nav-btn" data-algo="tsp_nn">
+            <span class="nav-dot"></span>
+            <span class="nav-label">TSP Nearest Neighbor</span>
+            <span class="nav-tag">Approx</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-note">
+          <strong>Strict Single-Algorithm View</strong>
+          <span>Only the selected algorithm's explanation, working, and results are shown.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Dynamic Algorithm Header -->
+      <header class="algo-header">
+        <div class="header-left">
+          <div class="breadcrumb"><span class="module-dot"></span><span id="algo-module">Pathfinding Module</span></div>
+          <h2 id="algo-title">Dijkstra's Shortest-Path Algorithm</h2>
+        </div>
+        <div class="header-right">
+          <div class="workspace-live"><span class="status-orb"></span><span>Live workspace</span><time id="live-clock">--:--:--</time><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"><span id="theme-icon">☾</span><span id="theme-label">Night</span></button></div>
+          <div class="header-badges" id="algo-badges">
+            <!-- Populated dynamically per algorithm -->
+          </div>
+        </div>
+      </header>
+
+      <section class="command-hero" aria-label="Smart transport workspace overview">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><span></span> Smart transport decision system</div>
+          <h2>Make every city journey<br><em>clearer and smarter.</em></h2>
+          <p>Choose an algorithm, watch the route decision happen, and explain the result with one clear dashboard.</p>
+          <div class="hero-current"><i></i><span>Currently exploring</span><strong id="hero-algorithm">Dijkstra's Algorithm</strong></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-road road-one"></div><div class="hero-road road-two"></div>
+          <div class="hero-pin pin-one"></div><div class="hero-pin pin-two"></div><div class="hero-pin pin-three"></div>
+          <div class="hero-bus"><svg viewBox="0 0 94 58" fill="none"><rect x="8" y="6" width="78" height="39" rx="10" fill="url(#bus-paint)"/><path d="M17 15h60M17 27h60M20 45v7M74 45v7" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="39" r="4" fill="white"/><circle cx="68" cy="39" r="4" fill="white"/><defs><linearGradient id="bus-paint" x1="8" y1="6" x2="86" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs></svg></div>
+          <div class="hero-route-label">ROUTE OPTIMIZED</div>
+        </div>
+        <div class="hero-stats"><div><strong>10</strong><span>City nodes</span></div><div><strong>13</strong><span>Road links</span></div><div><strong>9</strong><span>Algorithms</span></div></div>
+      </section>
+
+      <section class="demo-guide" aria-label="How to use the optimizer">
+        <div class="demo-guide-intro"><span class="guide-icon">↗</span><span><strong>Simple demo flow</strong><small>Select a problem, run the algorithm, then read the route and trace.</small></span></div>
+        <div class="guide-step"><b>1</b><span><strong>Configure</strong><small>Choose cities or input size</small></span></div>
+        <div class="guide-step"><b>2</b><span><strong>Run</strong><small>Generate the best decision</small></span></div>
+        <div class="guide-step"><b>3</b><span><strong>Explain</strong><small>Use steps, map and results</small></span></div>
+      </section>
+
+      <!-- Top Row: Explanation + Controls -->
+      <section class="top-grid">
+        <!-- Explanation Card (Strictly for selected algorithm) -->
+        <article class="card explanation-card">
+          <div class="card-header">
+            <h3><span class="section-mark">01</span> What this solves</h3>
+            <span class="pill" id="algo-paradigm">Greedy / Min-Heap</span>
+          </div>
+          <div class="card-body" id="algo-explanation">
+            <!-- Populated dynamically -->
+          </div>
+        </article>
+
+        <!-- Controls Card (Strictly for selected algorithm) -->
+        <article class="card controls-card">
+          <div class="card-header">
+            <h3><span class="section-mark">02</span> Parameters &amp; Execution</h3>
+            <span class="pill pill-accent" id="algo-status">Ready</span>
+          </div>
+          <div class="card-body">
+            <form id="algo-controls" class="controls-form">
+              <!-- Populated dynamically per algorithm -->
+            </form>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="btn-run"><span>▶</span> Run algorithm</button>
+              <button type="button" class="btn btn-secondary" id="btn-step"><span>→</span> Next step</button>
+              <button type="button" class="btn btn-secondary" id="btn-play"><span>▷</span> Auto play</button>
+              <button type="button" class="btn btn-ghost" id="btn-reset">Reset view</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Visualization + Live Working Trace -->
+      <section class="work-grid">
+        <article class="card visual-card">
+          <div class="card-header">
+            <h3 id="visual-title"><span class="section-mark">03</span> Interactive Working Visualization</h3>
+            <div class="legend" id="visual-legend"></div>
+          </div>
+          <div class="card-body visual-body" id="visual-container">
+            <canvas id="main-canvas" width="760" height="440"></canvas>
+            <div id="dom-visual" class="dom-visual hidden"></div>
+          </div>
+        </article>
+
+        <article class="card trace-card">
+          <div class="card-header">
+            <h3 id="trace-title"><span class="section-mark">04</span> Step-by-Step Working</h3>
+            <span class="step-counter" id="step-counter">Step 0 / 0</span>
+          </div>
+          <div class="card-body trace-body">
+            <div class="state-box" id="state-box">
+              <!-- Algorithm-specific data structure state (Queue / Stack / PQ / DP / Bound) -->
+            </div>
+            <div class="trace-log" id="trace-log">
+              <!-- Step-by-step execution trace -->
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Live Map: synced with the selected source, destination, and route state -->
+      <section class="card live-map-card" aria-labelledby="live-map-title">
+        <div class="card-header map-header">
+          <div>
+            <div class="eyebrow">Live operations view · route synchronized</div>
+            <h3 id="live-map-title">Pakistan Inter-City Network</h3>
+          </div>
+          <div class="map-header-actions">
+            <span class="live-indicator"><span></span> Route synced</span>
+            <button type="button" class="map-action" id="btn-locate">Show my location</button>
+            <button type="button" class="map-action" id="btn-center-map">Reset network</button>
+          </div>
+        </div>
+        <div class="live-map-wrap">
+          <div id="live-map" role="application" aria-label="Interactive map of the Pakistan inter-city transport network"></div>
+          <div class="map-readout" aria-label="Network summary"><span class="map-readout-dot"></span><strong>10 cities</strong><span>13 road links</span><span>Pakistan network</span></div>
+          <div class="map-overlay" id="map-overlay">
+            <span class="map-overlay-label">Active route analysis</span>
+            <strong id="map-route-label">Quetta → Lahore</strong>
+            <span id="map-route-detail">Waiting for route analysis</span>
+          </div>
+        </div>
+        <div class="map-footer">
+          <span><i class="map-key start"></i>Source</span>
+          <span><i class="map-key destination"></i>Destination</span>
+          <span><i class="map-key route"></i>Optimized route</span>
+          <span><i class="map-key traffic"></i>Traffic disruption</span>
+          <span class="map-attribution">Interactive local network view · no external map access needed</span>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Results (Strictly for selected algorithm) -->
+      <section class="card results-card">
+        <div class="card-header">
+          <h3 id="results-title"><span class="section-mark">05</span> Algorithm Results</h3>
+          <span class="pill" id="results-validity">—</span>
+        </div>
+        <div class="card-body" id="results-container">
+          <!-- Populated dynamically per algorithm -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
